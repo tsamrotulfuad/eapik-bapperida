@@ -18,10 +18,11 @@ new class extends Component
                 ->get(),
             'agenda' => Agenda::whereBetween('tanggal_agenda', [
                 Carbon::now()->startOfDay(),
-                Carbon::now()->addDays(7)->endOfDay()
+                Carbon::now()->addDays(7)->endOfDay(),
             ])
             ->orderBy('tanggal_agenda', 'asc')
-            ->get()
+            ->orderBy('waktu', 'asc')
+            ->get(),
         ];
     }
 };
