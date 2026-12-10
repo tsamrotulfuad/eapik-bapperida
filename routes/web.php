@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AgendaController;
 use App\Http\Controllers\Admin\BidangController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InfografisController;
+use App\Http\Controllers\Admin\InovasiDaerahController;
 use App\Http\Controllers\Admin\KajianController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\MediaController;
@@ -19,6 +20,9 @@ Route::get('/', [HomeController::class, 'index']);
 
 // Kajian
 Route::get('/kajian', [App\Http\Controllers\KajianController::class, 'index'])->name('kajian');
+
+// Inovasi
+Route::get('/inovasi', [App\Http\Controllers\InovasiDaerahController::class, 'index'])->name('inovasi');
 
 // Infografis
 Route::get('/infografis', [App\Http\Controllers\InfografisController::class, 'index'])->name('infografis');
@@ -49,5 +53,6 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::resource('/medias', MediaController::class); // Media
     Route::resource('/kajians', KajianController::class); // Kajian
     Route::resource('/infografis', InfografisController::class); // Infografis
+    Route::resource('/inovasis', InovasiDaerahController::class); // Inovasi
 });
 

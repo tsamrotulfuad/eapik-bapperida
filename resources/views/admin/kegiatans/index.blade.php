@@ -124,7 +124,7 @@
                                 <tbody class="table-border-bottom-0">
                                     @foreach ($kegiatans as $kegiatan)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $kegiatans->firstItem() + $loop->index }}</td>
                                         <td class="text-wrap">{{ $kegiatan->nama_kegiatan }}</td>
                                         <td>{{ $kegiatan->tanggal_kegiatan }}</td>
                                         <td>{{ $kegiatan->waktu_mulai }}</td>

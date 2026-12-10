@@ -14,7 +14,7 @@
                 <a href="#" class="nav-link link-body-emphasis px-3">Riset</a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link link-body-emphasis px-3">Inovasi</a>
+                <a href="{{ route('inovasi') }}" class="nav-link link-body-emphasis px-3">Inovasi</a>
             </li>
             <li class="nav-item">
                 <a href="{{ route('infografis') }}" class="nav-link link-body-emphasis px-3">Infografis</a>

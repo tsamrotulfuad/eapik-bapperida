@@ -36,6 +36,18 @@
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
     <script src="{{ asset('admin/assets/js/config.js') }}"></script>
+    <style>
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .modal-content form .modal-body {
+            overflow-y: auto;
+        }
+
+    </style>
     @vite([])
 </head>
 
@@ -124,8 +136,8 @@
                     <li class="menu-header small text-uppercase">
                         <span class="menu-header-text">Riset dan Inovasi</span>
                     </li>
-                    <li class="menu-item">
-                        <a href="index.html" class="menu-link">
+                    <li class="menu-item {{ request()->routeIs('inovasis.index') ? 'active' : '' }}">
+                        <a href="{{ route('inovasis.index') }}" class="menu-link">
                             <i class="menu-icon tf-icons bx bx-data"></i>
                             <div data-i18n="Analytics">Inovasi Daerah</div>
                         </a>
@@ -261,6 +273,7 @@
                                 ©
                                 <script>
                                     document.write(new Date().getFullYear());
+
                                 </script> Made with ❤️
                             </div>
                         </div>
